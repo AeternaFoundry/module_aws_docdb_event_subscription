@@ -11,5 +11,14 @@ resource "aws_docdb_event_subscription" "docdb_event_subscriptions" {
   source_type      = each.value.source_type
   tags             = each.value.tags
   tags_all         = each.value.tags_all
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
